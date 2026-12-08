@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPSORA — Enterprise Multi-Marketplace Operations & Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pure: #030304;
+      --bg-elevated: #09090c;
+      --bg-card: #0e0e12;
+      --bg-card-hover: #141419;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.36);
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-glow: rgba(212, 175, 55, 0.14);
+      --text-main: #ffffff;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-pure);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(212, 175, 55, 0.12), transparent),
+        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.04), transparent 40%);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 52%, #b58922 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(3, 3, 4, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-wordmark {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-menu a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      border-color: var(--gold-primary);
+      background: var(--bg-card-hover);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #b58922 100%);
+      color: #050507;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.22);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.34);
+    }
+
+    .btn-lg {
+      padding: 15px 32px;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .btn-approve {
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-hold {
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    /* ================= SECTIONS & LAYOUT ================= */
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 42px;
+    }
+
+    .section-block {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin-bottom: 56px;
+    }
+
+    .section-header h2 {
+      font-size: 38px;
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+
+    .section-header p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* ================= HERO ================= */
+    .hero-section {
+      padding: 88px 0 96px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 50px;
+      line-height: 1.14;
+      margin: 0 0 24px;
+      font-weight: 800;
+    }
+
+    .hero-desc {
+      font-size: 17.5px;
+      color: var(--text-secondary);
+      margin: 0 0 36px;
+      max-width: 630px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 46px;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .trust-item span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Static Non-Interactive Showcase Card */
+    .static-showcase {
+      background: linear-gradient(165deg, #121218 0%, #070709 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      user-select: none;
+    }
+
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .mini-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .mini-box small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .mini-box b {
+      font-size: 21px;
+      color: var(--text-main);
+    }
+
+    /* ================= FEATURES ================= */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 34px;
+    }
+
+    .f-num {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--gold-primary);
+      margin-bottom: 16px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: var(--gold-glow);
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin: 0 0 14px;
+    }
+
+    .feature-card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    /* ================= STATIC WORKFLOW PREVIEW (READ-ONLY ON LANDING) ================= */
+    .workflow-preview-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 38px;
+      user-select: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+
+    th, td {
+      padding: 15px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .badge-gold {
+      background: var(--gold-glow);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+
+    .badge-err {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+    }
+
+    /* ================= 4 PLANS GRID ================= */
+    .plans-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card.popular {
+      background: linear-gradient(170deg, #161511 0%, #0b0b0e 100%);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 22px 55px rgba(212, 175, 55, 0.12);
+    }
+
+    .plan-tier {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .plan-price {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 12px 0 6px;
+      color: var(--text-main);
+    }
+
+    .plan-price span {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .plan-scope {
+      font-size: 13px;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .plan-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 26px;
+    }
+
+    .plan-list li {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .plan-list li::before {
+      content: "✦";
+      color: var(--gold-primary);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    /* ================= REGISTER & LOGIN PORTAL ================= */
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 48px;
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 36px;
+    }
+
+    .auth-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 26px;
+      background: var(--bg-pure);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .form-field {
+      margin-bottom: 18px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-pure);
+      color: var(--text-main);
+      font-size: 14.5px;
+    }
+
+    .form-field input:focus, .form-field select:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    /* ================= SELLER DASHBOARD (AFTER LOGIN/REGISTER) ================= */
+    #seller-dashboard {
+      display: none;
+      min-height: calc(100vh - 78px);
+    }
+
+    .dash-shell {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: calc(100vh - 78px);
+    }
+
+    .dash-sidebar {
+      background: var(--bg-elevated);
+      border-right: 1px solid var(--border-subtle);
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-heading {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      padding: 14px 16px 6px;
+      font-weight: 700;
+    }
+
+    .dash-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 11px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .dash-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+    }
+
+    .dash-nav-btn.active {
+      background: var(--gold-glow);
+      border-color: var(--border-gold);
+      color: var(--gold-light);
+    }
+
+    .dash-content {
+      padding: 40px 48px;
+      max-width: 1320px;
+    }
+
+    .dash-panel { display: none; }
+    .dash-panel.active { display: block; }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .kpi-box small {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .kpi-box h2 {
+      font-size: 30px;
+      margin: 10px 0 6px;
+    }
+
+    .kpi-box span {
+      font-size: 13px;
+      color: var(--gold-light);
+    }
+
+    .dash-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .footer {
+      padding: 48px 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      background: #121217;
+      border: 1px solid var(--gold-primary);
+      color: var(--text-main);
+      padding: 15px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+      display: none;
+      z-index: 200;
+    }
+
+    @media (max-width: 1180px) {
+      .plans-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-section, .auth-grid { grid-template-columns: 1fr; }
+      .features-grid, .plans-grid-4 { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .dash-shell { grid-template-columns: 1fr; }
+      .dash-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+      .navbar { padding: 16px 24px; }
+      .container { padding: 0 24px; }
+      .dash-content { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP NAVIGATION WITH CUSTOM SVG LOGO ================= -->
+  <header class="navbar">
+    <a class="brand" href="#top">
+      <!-- Custom Rich Gold & Obsidian SVG Logo -->
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="OPSORA Logo">
+        <defs>
+          <linearGradient id="opsoraGold" x1="0" y1="0" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F7E9B7"/>
+            <stop offset="50%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#9E7618"/>
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="39" height="39" rx="11" fill="#0C0C10" stroke="url(#opsoraGold)" stroke-width="1.6"/>
+        <circle cx="21" cy="21" r="9.5" stroke="url(#opsoraGold)" stroke-width="2"/>
+        <circle cx="21" cy="21" r="3.2" fill="url(#opsoraGold)"/>
+        <path d="M21 6.5V11.5M21 30.5V35.5M6.5 21H11.5M30.5 21H35.5" stroke="url(#opsoraGold)" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-wordmark gold-text">OPSORA</span>
+    </a>
+
+    <nav class="nav-menu" id="landingNav">
+      <a href="#features">Features</a>
+      <a href="#workflow-snapshot">How It Works</a>
+      <a href="#plans">Plans</a>
+      <a href="#portal-access">Register / Login</a>
+    </nav>
+
+    <div class="nav-cta" id="landingActions">
+      <button class="btn" onclick="goToPortal('login')">Login</button>
+      <button class="btn btn-gold" onclick="goToPortal('register')">Register</button>
+    </div>
+
+    <div class="nav-cta" id="dashActions" style="display:none;">
+      <span class="badge badge-gold" id="sessionBadge">Active Seller • 7-Day Session</span>
+      <button class="btn btn-sm" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <!-- ================= PUBLIC LANDING PAGE ================= -->
+  <div id="landing-page">
+    <div class="container">
+
+      <!-- 1. HERO SECTION -->
+      <section class="hero-section">
+        <div>
+          <div class="eyebrow">Multi-Marketplace Seller Automation Suite</div>
+          <h1 class="hero-title">
+            Unified <span class="gold-text">Label Automation</span>, Central Product Stock & Bulk Pricing.
+          </h1>
+          <p class="hero-desc">
+            OPSORA helps sellers across categories automate 3x5 & 4x6 thermal labels, catch address or PIN errors before printing, lock zero-stock SKUs across every channel to prevent mis-shipments, and update product prices in bulk.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-gold btn-lg" onclick="goToPortal('register')">Register & Start</button>
+            <button class="btn btn-lg" onclick="document.getElementById('plans').scrollIntoView()">View All 4 Plans</button>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong>0%</strong>
+              <span>Mis-Shipments via Stock Lock</span>
+            </div>
+            <div class="trust-item">
+              <strong>3x5 / 4x6</strong>
+              <span>Automated Thermal Cropping</span>
+            </div>
+            <div class="trust-item">
+              <strong>4 Tiers</strong>
+              <span>₹199 • ₹399 • ₹599 • ₹999</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static Read-Only System Snapshot (No Accidental Click Mutation) -->
+        <div class="static-showcase">
+          <div class="showcase-top">
+            <span class="badge badge-gold">SYSTEM ARCHITECTURE SNAPSHOT</span>
+            <span style="font-size: 12px; color: var(--text-muted);">READ-ONLY PREVIEW</span>
+          </div>
+          <div class="mini-grid">
+            <div class="mini-box">
+              <small>LABEL ENGINE</small>
+              <b>3x5 & 4x6</b>
+            </div>
+            <div class="mini-box">
+              <small>STOCK SHIELD</small>
+              <b class="gold-text">Auto-Zero Lock</b>
+            </div>
+            <div class="mini-box">
+              <small>ERROR CHECK</small>
+              <b>PIN & Address</b>
+            </div>
+            <div class="mini-box">
+              <small>PRICE CONTROL</small>
+              <b>Bulk SKU Sheet</b>
+            </div>
+          </div>
+          <div style="background: rgba(212,175,55,0.06); border: 1px solid var(--border-gold); border-radius: 12px; padding: 18px;">
+            <div style="font-size: 11.5px; color: var(--gold-light); font-weight: 700; letter-spacing: 0.8px; margin-bottom: 6px;">ZERO-STOCK PROTECTION RULE</div>
+            <div style="font-size: 13.5px; color: var(--text-secondary);">
+              When a product SKU reaches 0 stock on one marketplace, OPSORA automatically sets stock to 0 on all connected channels.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FEATURES -->
+      <section id="features" class="section-block">
+        <div class="section-header">
+          <div class="eyebrow">Core Capabilities</div>
+          <h2>Everything Your Marketplace Operations Need in One Place</h2>
+          <p>Designed for multi-channel sellers handling product SKUs, daily dispatch labels, and frequent price revisions.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="f-num">01 • LABELS</span>
+            <h3>Scheduled 3x5 & 4x6 Label Automation</h3>
+            <p>Fetch Pending and Ready-to-Dispatch orders at your scheduled time and crop shipping labels cleanly to 3x5 inch or 4x6 inch thermal size.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="f-num">02 • ERROR GUARD</span>
+            <h3>Pre-Print Address & PIN Verification</h3>
+            <p>Detects missing PIN codes or incomplete customer addresses before printing and lets you Approve or Hold flagged orders cleanly.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="f-num">03 • CENTRAL STOCK</span>
+            <h3>Instant Cross-Channel Zero-Stock Lock</h3>
+            <p>Maps your Internal Product SKU across marketplaces and sets stock to 0 on remaining channels the moment a channel hits 0 stock.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="f-num">04 • PRICING</span>
+            <h3>Bulk Master Product Price Sync</h3>
+            <p>Update product prices once against your Internal SKU format and push updated prices across all mapped marketplaces.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="f-num">05 • API BRIDGE</span>
+            <h3>Multi-Marketplace API & Endpoint Hub</h3>
+            <p>Configure your OPSORA platform URL, callback endpoint, and seller credentials to keep order and inventory data aligned.</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="f-num">06 • SESSION ACCESS</span>
+            <h3>7-Day Persistent Seller Session</h3>
+            <p>Register once or sign in anytime to access your workspace with a smooth 7-day active session window.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. STATIC WORKFLOW OVERVIEW (NON-CLICKABLE DEMO TABLE) -->
+      <section id="workflow-snapshot" class="section-block">
+        <div class="section-header">
+          <div class="eyebrow">Operational Flow</div>
+          <h2>How OPSORA Handles Daily Seller Workflows</h2>
+          <p>A clear view of how labels, product SKUs, and prices move through OPSORA inside your seller dashboard.</p>
+        </div>
+
+        <div class="workflow-preview-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Workflow Module</th>
+                <th>How It Operates</th>
+                <th>Output / Safeguard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>3x5 / 4x6 Label Queue</b></td>
+                <td>Collects Pending + RTD orders on schedule & formats thermal labels</td>
+                <td><span class="badge badge-gold">Ready for Batch Print</span></td>
+              </tr>
+              <tr>
+                <td><b>PIN / Address Guard</b></td>
+                <td>Flags incomplete buyer address or missing PIN before thermal print</td>
+                <td><span class="badge badge-err">Approve / Hold Alert</span></td>
+              </tr>
+              <tr>
+                <td><b>Central Product SKU</b></td>
+                <td>Tracks one master SKU stock across Flipkart, Amazon, Meesho & Shopsy</td>
+                <td><span class="badge badge-ok">Auto-Zero on Out-of-Stock</span></td>
+              </tr>
+              <tr>
+                <td><b>Bulk Price Sheet</b></td>
+                <td>Applies master product price updates mapped by Internal SKU</td>
+                <td><span class="badge badge-ok">Multi-Channel Sync</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. FOUR PLANS (₹199, ₹399, ₹599, ₹999) WITH WORK ALLOCATION -->
+      <section id="plans" class="section-block">
+        <div class="section-header">
+          <div class="eyebrow">Plans & Workload Allocation</div>
+          <h2>Choose the Plan That Matches Your Daily Order & SKU Volume</h2>
+          <p>Each plan unlocks clear operational capacity and automation scope. Select a plan below to register or log in.</p>
+        </div>
+
+        <div class="plans-grid-4">
+          <!-- PLAN 1: ₹199 -->
+          <div class="plan-card">
+            <div>
+              <span class="plan-tier">STARTER WORKLOAD</span>
+              <h3>Starter</h3>
+              <div class="plan-price">₹199 <span>/ month</span></div>
+              <div class="plan-scope">Workload: Up to 150 Product SKUs • 2 Marketplaces</div>
+              <ul class="plan-list">
+                <li>Up to 300 thermal labels / month (3x5 or 4x6)</li>
+                <li>Basic Internal SKU stock view & manual sync</li>
+                <li>Address & PIN missing check before print</li>
+                <li>Single seller login (7-day session)</li>
+              </ul>
+            </div>
+            <button class="btn" style="width:100%;" onclick="selectPlan('Starter (₹199/mo)')">Choose ₹199 Plan</button>
+          </div>
+
+          <!-- PLAN 2: ₹399 -->
+          <div class="plan-card popular">
+            <div>
+              <span class="plan-tier">GROWTH WORKLOAD • POPULAR</span>
+              <h3>Growth</h3>
+              <div class="plan-price">₹399 <span>/ month</span></div>
+              <div class="plan-scope">Workload: Up to 600 Product SKUs • 4 Marketplaces</div>
+              <ul class="plan-list">
+                <li>Up to 1,500 auto-cropped labels / month</li>
+                <li>Auto Zero-Stock Lock across 4 marketplaces</li>
+                <li>Approve / Hold error alerts on flagged orders</li>
+                <li>Bulk product price sheet sync by Internal SKU</li>
+              </ul>
+            </div>
+            <button class="btn btn-gold" style="width:100%;" onclick="selectPlan('Growth (₹399/mo)')">Choose ₹399 Plan</button>
+          </div>
+
+          <!-- PLAN 3: ₹599 -->
+          <div class="plan-card">
+            <div>
+              <span class="plan-tier">SCALE WORKLOAD</span>
+              <h3>Scale Pro</h3>
+              <div class="plan-price">₹599 <span>/ month</span></div>
+              <div class="plan-scope">Workload: Up to 2,000 Product SKUs • Unlimited Channels</div>
+              <ul class="plan-list">
+                <li>Up to 5,000 scheduled 3x5/4x6 labels / month</li>
+                <li>Priority cross-channel zero-stock shield</li>
+                <li>Faster bulk price & stock sheet processing</li>
+                <li>API endpoint & webhook configuration hub</li>
+              </ul>
+            </div>
+            <button class="btn" style="width:100%;" onclick="selectPlan('Scale Pro (₹599/mo)')">Choose ₹599 Plan</button>
+          </div>
+
+          <!-- PLAN 4: ₹999 -->
+          <div class="plan-card">
+            <div>
+              <span class="plan-tier">ENTERPRISE WORKLOAD</span>
+              <h3>Enterprise</h3>
+              <div class="plan-price">₹999 <span>/ month</span></div>
+              <div class="plan-scope">Workload: Unlimited Product SKUs • High-Volume Dispatch</div>
+              <ul class="plan-list">
+                <li>Unlimited thermal labels & batch printing</li>
+                <li>Real-time high-frequency stock lock protection</li>
+                <li>Multi-warehouse Internal SKU mapping</li>
+                <li>Full API & custom workflow readiness</li>
+              </ul>
+            </div>
+            <button class="btn" style="width:100%;" onclick="selectPlan('Enterprise (₹999/mo)')">Choose ₹999 Plan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. REGISTER & LOGIN SECTION -->
+      <section id="portal-access" class="section-block" style="border-bottom: none;">
+        <div class="auth-grid">
+          <div>
+            <div class="eyebrow">Seller Account Gate</div>
+            <h2 style="font-size: 34px; margin: 0 0 16px;">Register or Login to OPSORA</h2>
+            <p style="color: var(--text-secondary); font-size: 16px; margin-bottom: 24px;">
+              New to OPSORA? Register your seller account with your selected plan to open your workspace. Already have an account? Switch to Login to enter directly.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:12px; color:var(--text-secondary); font-size:14.5px;">
+              <div>✦ <b style="color:#fff;">Register:</b> Create a new seller profile and activate your plan.</div>
+              <div>✦ <b style="color:#fff;">Login:</b> Access your active OPSORA dashboard with a 7-day session.</div>
+            </div>
+          </div>
+
+          <div class="auth-card">
+            <div class="auth-toggle">
+              <button class="btn btn-gold" id="btnRegMode" onclick="setAuthMode('register')">Register</button>
+              <button class="btn" id="btnLogMode" onclick="setAuthMode('login')">Login</button>
+            </div>
+
+            <h3 id="authTitle" style="margin:0 0 6px;">Register New Seller Account</h3>
+            <p style="margin:0 0 22px; font-size:13.5px; color:var(--text-secondary);">
+              Selected Plan: <strong id="selectedPlanText" class="gold-text">Growth (₹399/mo)</strong>
+            </p>
+
+            <div id="regExtraFields">
+              <div class="form-field">
+                <label>Seller / Store Name</label>
+                <input type="text" id="regStoreName" placeholder="Enter your store or business name" />
+              </div>
+              <div class="form-field">
+                <label>Email or Mobile</label>
+                <input type="text" id="regContact" placeholder="Enter email or phone number" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Username</label>
+              <input type="text" id="authUsername" placeholder="Enter username" />
+            </div>
+
+            <div class="form-field">
+              <label>Password</label>
+              <input type="password" id="authPassword" placeholder="Enter password" />
+            </div>
+
+            <button class="btn btn-gold" style="width:100%; padding:14px;" id="authSubmitBtn" onclick="openWorkspace()">
+              Register & Open Dashboard
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      OPSORA — Multi-Marketplace Product Operations, Label Automation & Inventory Control
+    </footer>
+  </div>
+
+  <!-- ================= INSIDE DASHBOARD (AFTER REGISTER OR LOGIN) ================= -->
+  <div id="seller-dashboard">
+    <div class="dash-shell">
+      <aside class="dash-sidebar">
+        <div class="sidebar-heading">Operations</div>
+        <button class="dash-nav-btn active" data-tab="ov" onclick="switchDashTab('ov')">Overview</button>
+        <button class="dash-nav-btn" data-tab="lbl" onclick="switchDashTab('lbl')">3x5 / 4x6 Labels</button>
+        <button class="dash-nav-btn" data-tab="inv" onclick="switchDashTab('inv')">Central Product Stock</button>
+        <button class="dash-nav-btn" data-tab="prc" onclick="switchDashTab('prc')">Bulk Price Sync</button>
+
+        <div class="sidebar-heading">Settings</div>
+        <button class="dash-nav-btn" data-tab="api" onclick="switchDashTab('api')">API Integration</button>
+        <button class="dash-nav-btn" data-tab="pln" onclick="switchDashTab('pln')">Active Plan</button>
+      </aside>
+
+      <main class="dash-content">
+        <!-- Tab 1: Overview -->
+        <section id="dtab-ov" class="dash-panel active">
+          <div class="dash-header">
+            <div>
+              <h1>OPSORA Workspace</h1>
+              <p>Store: <strong id="dashStoreName" class="gold-text">Seller Store</strong> • Active Plan: <strong id="dashActivePlan">Growth (₹399/mo)</strong></p>
+            </div>
+            <button class="btn btn-gold" onclick="notify('Synced orders, stock, and prices across channels.')">Sync All Channels</button>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-box"><small>Pending + RTD</small><h2>148</h2><span>Ready for dispatch</span></div>
+            <div class="kpi-box"><small>Thermal Labels</small><h2>146</h2><span>3x5 / 4x6 formatted</span></div>
+            <div class="kpi-box"><small>Zero-Stock Locks</small><h2>12 SKUs</h2><span>Cross-channel locked</span></div>
+            <div class="kpi-box"><small>Active Channels</small><h2>4 Stores</h2><span>API bridge online</span></div>
+          </div>
+
+          <div class="dash-card">
+            <h3 style="margin-top:0;">Active Automation Rules</h3>
+            <table>
+              <thead>
+                <tr><th>Rule</th><th>Behavior</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><b>Scheduled Order Fetch</b></td><td>Pulls Pending & RTD orders at scheduled time</td><td><span class="badge badge-ok">Enabled</span></td></tr>
+                <tr><td><b>3x5 / 4x6 Label Crop</b></td><td>Crops labels to thermal size & flags missing PIN/address</td><td><span class="badge badge-ok">Enabled</span></td></tr>
+                <tr><td><b>Zero-Stock Cross Lock</b></td><td>Sets stock to 0 on all channels when a channel hits 0</td><td><span class="badge badge-gold">Active Lock</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tab 2: Labels -->
+        <section id="dtab-lbl" class="dash-panel">
+          <div class="dash-header">
+            <div><h1>Label Studio & Error Alerts</h1><p>Configure thermal size, schedule time, and Approve or Hold flagged labels.</p></div>
+            <button class="btn btn-gold" onclick="notify('Approved labels sent to thermal print queue.')">Print Approved Labels</button>
+          </div>
+          <div class="dash-card">
+            <table>
+              <thead><tr><th>Order ID</th><th>Channel</th><th>Issue</th><th>Decision</th></tr></thead>
+              <tbody>
+                <tr id="row-err-1">
+                  <td><b>#ORD-9041</b></td>
+                  <td>Marketplace A</td>
+                  <td><span class="badge badge-err">Missing PIN Code</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-approve" onclick="setRowDecision('row-err-1','Approved')">Approve</button>
+                    <button class="btn btn-sm btn-hold" onclick="setRowDecision('row-err-1','Hold')">Hold</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tab 3: Central Product Stock -->
+        <section id="dtab-inv" class="dash-panel">
+          <div class="dash-header">
+            <div><h1>Central Product SKU Inventory</h1><p>When stock reaches 0 on one marketplace, remaining channels automatically drop to 0.</p></div>
+          </div>
+          <div class="dash-card">
+            <table>
+              <thead>
+                <tr><th>Internal Product SKU</th><th>Central</th><th>Channel 1</th><th>Channel 2</th><th>Channel 3</th><th>Test</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>SKU-PROD-101</b></td>
+                  <td id="stk-c"><b>6</b></td>
+                  <td id="stk-1">6</td>
+                  <td id="stk-2">6</td>
+                  <td id="stk-3">6</td>
+                  <td><button class="btn btn-sm btn-hold" onclick="zeroStockDemo()">Sell 6 on Channel 1</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tab 4: Bulk Price Sync -->
+        <section id="dtab-prc" class="dash-panel">
+          <div class="dash-header">
+            <div><h1>Bulk Product Price Engine</h1><p>Set master product prices by Internal SKU and push to all mapped channels.</p></div>
+            <button class="btn btn-gold" onclick="notify('Bulk product prices pushed to all channels.')">Push Prices</button>
+          </div>
+          <div class="dash-card">
+            <table>
+              <thead><tr><th>Internal Product SKU</th><th>Current Price</th><th>New Price (₹)</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><b>SKU-PROD-101</b></td>
+                  <td>₹1,299</td>
+                  <td><input type="number" value="1399" style="max-width:140px;" /></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Tab 5: API Integration -->
+        <section id="dtab-api" class="dash-panel">
+          <div class="dash-header"><h1>API Integration Hub</h1></div>
+          <div class="dash-card" style="max-width:600px;">
+            <div class="form-field">
+              <label>OPSORA Platform / Callback URL</label>
+              <input type="text" value="https://opsora.vercel.app" />
+            </div>
+            <div class="form-field">
+              <label>Marketplace API Key / Token</label>
+              <input type="text" placeholder="Enter seller API key or token" />
+            </div>
+            <button class="btn btn-gold" onclick="notify('API connection details saved.')">Save API Endpoint</button>
+          </div>
+        </section>
+
+        <!-- Tab 6: Active Plan -->
+        <section id="dtab-pln" class="dash-panel">
+          <div class="dash-header"><h1>Your Active Plan</h1></div>
+          <div class="dash-card" style="max-width:540px;">
+            <span class="badge badge-gold">SELECTED PLAN</span>
+            <h2 id="planTabTitle" style="margin:12px 0 8px;">Growth (₹399/mo)</h2>
+            <p style="color:var(--text-secondary);">7-day active session enabled with full access to your plan's SKU and label capacity.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let authMode = "register";
+    let chosenPlan = "Growth (₹399/mo)";
+
+    function notify(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === "register";
+      document.getElementById("btnRegMode").className = isReg ? "btn btn-gold" : "btn";
+      document.getElementById("btnLogMode").className = !isReg ? "btn btn-gold" : "btn";
+      document.getElementById("regExtraFields").style.display = isReg ? "block" : "none";
+      document.getElementById("authTitle").textContent = isReg ? "Register New Seller Account" : "Login to Seller Account";
+      document.getElementById("authSubmitBtn").textContent = isReg ? "Register & Open Dashboard" : "Login & Open Dashboard";
+    }
+
+    function goToPortal(mode) {
+      setAuthMode(mode);
+      document.getElementById("portal-access").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectPlan(planName) {
+      chosenPlan = planName;
+      document.getElementById("selectedPlanText").textContent = planName;
+      document.getElementById("dashActivePlan").textContent = planName;
+      document.getElementById("planTabTitle").textContent = planName;
+      goToPortal("register");
+      notify(`Selected ${planName}. Register or Login below.`);
+    }
+
+    function openWorkspace() {
+      const user = document.getElementById("authUsername").value.trim() || "Seller";
+      const store = document.getElementById("regStoreName").value.trim() || user;
+      document.getElementById("dashStoreName").textContent = store;
+      document.getElementById("sessionBadge").textContent = `${user} • 7-Day Session`;
+
+      document.getElementById("landing-page").style.display = "none";
+      document.getElementById("landingNav").style.display = "none";
+      document.getElementById("landingActions").style.display = "none";
+      document.getElementById("seller-dashboard").style.display = "block";
+      document.getElementById("dashActions").style.display = "flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      notify(`Welcome to OPSORA, ${store}!`);
+    }
+
+    function logoutUser() {
+      document.getElementById("seller-dashboard").style.display = "none";
+      document.getElementById("dashActions").style.display = "none";
+      document.getElementById("landing-page").style.display = "block";
+      document.getElementById("landingNav").style.display = "flex";
+      document.getElementById("landingActions").style.display = "flex";
+      notify("Logged out safely.");
+    }
+
+    function switchDashTab(tab) {
+      document.querySelectorAll(".dash-nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".dash-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`.dash-nav-btn[data-tab="${tab}"]`).classList.add("active");
+      document.getElementById("dtab-" + tab).classList.add("active");
+    }
+
+    function setRowDecision(id, state) {
+      const row = document.getElementById(id);
+      row.cells[2].innerHTML = `<span class="badge ${state === 'Approved' ? 'badge-ok' : 'badge-gold'}">${state}</span>`;
+      notify(`Order marked as ${state}.`);
+    }
+
+    function zeroStockDemo() {
+      document.getElementById("stk-c").innerHTML = `<b style="color:#fca5a5;">0</b>`;
+      ["stk-1", "stk-2", "stk-3"].forEach(id => {
+        document.getElementById(id).innerHTML = `<span class="badge badge-err">0 (Auto-Zeroed)</span>`;
+      });
+      notify("Stock hit 0 on Channel 1 → Automatically set to 0 on all other channels!");
+    }
+  </script>
+</body>
+</html>
